@@ -6,6 +6,8 @@
     Copyright 2025-2026 Emotion Corp.
 */
 
+using RogerHubEngine.Engine.RogerCore;
+
 namespace RogerHubEngine.Client
 {
     /// <summary>
@@ -57,6 +59,11 @@ namespace RogerHubEngine.Client
         /// Number of layers in a neural network
         /// </summary>
         public int layers = 4;
+
+        /// <summary>
+        /// Type of activation function
+        /// </summary>
+        public ActivationType type = ActivationType.Tanh;
 
         /// <summary>
         /// Cache Management in RMS Optimization
