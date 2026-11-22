@@ -33,7 +33,7 @@ namespace RogerHubEngine.Engine.RogerCore
 
         }
 
-        public static void Education(NeuralNetwork NN, Parameters param) // Ошибка: System.IndexOutOfRangeException: "Index was outside the bounds of the array."
+        private static void Education(NeuralNetwork NN, Parameters param)
         {
             if (!NN.Initialized || NN.educationArray == null)
                 return;
