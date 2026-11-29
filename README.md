@@ -17,7 +17,6 @@ This is a cute little neural network engine for your robot or your Unity game.
 >Yocto
 + **RogerHubEngine v2.1** - Same as 2.0 but with the addition of IO and DropOut subsystems
 + **RogerHubEngine v2.2** - Major rework of v2.1, added RMS and many other features
-+ **RogerHubEngine v2.3** - A minor update, neural network improvements, and the addition of RRNNs.
 
 ### :1st_place_medal: What can this engine do? (v2.2)
 - MLP neural network
