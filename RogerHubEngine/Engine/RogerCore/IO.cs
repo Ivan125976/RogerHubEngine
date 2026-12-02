@@ -1,4 +1,12 @@
-﻿using MemoryPack;
+﻿/* 
+    RogerHubEgnine
+    *****************
+    *Emotion Corp ;)*
+    *****************
+    Copyright 2025-2026 Emotion Corp.
+*/
+
+using MemoryPack;
 using System.Text.Json;
 using RogerHubEngine.Client;
 using RogerHubEngine.Engine.UI;
@@ -8,14 +16,6 @@ using static RogerHubEngine.Engine.UI.CUI;
 
 namespace RogerHubEngine.Engine.RogerCore
 {
-    /* 
-Yocto Roger ;)
-*****************
-*Emotion Corp ;)*
-*****************
-Copyright 2025-2026 Emotion Corp.
-Internal I/O lib
-*/
     /// <summary>
     /// Main IO class, where contains all main function for work with salve/load
     /// </summary>

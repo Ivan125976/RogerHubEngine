@@ -8,6 +8,7 @@
 
 using MemoryPack;
 using RogerHubEngine.Engine.RogerCore;
+using RogerHubEngine.Engine.RogerCore.Training;
 using RogerHubEngine.Engine.UI;
 using System.Globalization;
 using static RogerHubEngine.Engine.UI.CUI;
@@ -39,7 +40,7 @@ namespace RogerHubEngine.Client.Interfaces
                             return;
                     }
 
-                    Console.Write("SetUp education array and reading knowledge...");
+                    Console.Write("Setting up education array and reading knowledge...");
 
                     string[] parsedString, splitingSecond, allLines;
                     double[] output;
@@ -94,7 +95,8 @@ namespace RogerHubEngine.Client.Interfaces
 
                     Send("done");
                     Console.Write("Initializing memory for Roger...");
-                    NN.inputNeurons = new int[param.inputNeuronsCount];
+                    TrainManager manager = new();
+                    NN.inputNeurons = new double[param.inputNeuronsCount];
                     NN.middleNeurons = new double[param.layers - 2, param.middleNeuronsCount];
                     NN.outputNeurons = new double[param.outputNeuronsCount];
                     NN.inputWeights = new double[param.inputNeuronsCount, param.middleNeuronsCount];
@@ -102,6 +104,7 @@ namespace RogerHubEngine.Client.Interfaces
                     NN.outputWeights = new double[param.middleNeuronsCount, param.outputNeuronsCount];
                     NN.Mbias = new double[param.layers - 2, param.middleNeuronsCount];
                     NN.Obias = new double[param.outputNeuronsCount];
+                    NN.param = param;
                     Send("done");
                     Console.Write("Initialization weights...");
                     Initialization.Init(NN.inputWeights);
@@ -113,11 +116,10 @@ namespace RogerHubEngine.Client.Interfaces
                     Console.Write("Education...");
                     DrawLine(ConsoleColor.DarkRed, "Creating your Roger, please wait :D", DateTime.Now.Date.ToString("dd/MM/yyyy"));
                     Console.WriteLine();
-                    Progressbar educationStatus = new(ConsoleColor.DarkGreen, 20, Console.CursorLeft, Console.CursorTop);
+                    //Progressbar educationStatus = new(ConsoleColor.DarkGreen, 20, Console.CursorLeft, Console.CursorTop);
 
-                    Training.Education(NN, param, educationStatus);
+                    manager.Educate(NN, EducationMethods.MLPTrainingStandart);
 
-                    educationStatus.Draw(100);
                     Send("\nEducation Complete");
 
                     Console.Write("StartAI finish");

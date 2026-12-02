@@ -1,4 +1,12 @@
-﻿using RogerHubEngine.Engine.UI;
+﻿/* 
+    RogerHubEgnine
+    *****************
+    *Emotion Corp ;)*
+    *****************
+    Copyright 2025-2026 Emotion Corp.
+*/
+
+using RogerHubEngine.Engine.UI;
 using RogerHubEngine.RogerCore.Utils;
 using static RogerHubEngine.Engine.UI.CUI;
 

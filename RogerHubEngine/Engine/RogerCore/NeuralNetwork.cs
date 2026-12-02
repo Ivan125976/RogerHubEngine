@@ -34,7 +34,7 @@ namespace RogerHubEngine.Engine.RogerCore
         /// <summary>
         /// Array of input neurons
         /// </summary>
-        public int[]? inputNeurons;
+        public double[]? inputNeurons;
 
         /// <summary>
         /// Array of middle neurons
@@ -70,6 +70,8 @@ namespace RogerHubEngine.Engine.RogerCore
         /// Array of output biases
         /// </summary>
         public double[]? Obias;
+
+        public Parameters param;
 
         /// <summary>
         /// Generates a DropOut subsystem table
@@ -119,7 +121,7 @@ namespace RogerHubEngine.Engine.RogerCore
         /// <param name="oldNeurons">Input neurons</param>
         /// <param name="newNeurons">Middle neurons</param>
         /// <param name="biases">Middle biases</param>
-        public static void SumWeights(double[,] oldweights, int[] oldNeurons, double[,] newNeurons, double[,] biases)
+        public static void SumWeights(double[,] oldweights, double[] oldNeurons, double[,] newNeurons, double[,] biases)
         {
 
 #if DEBUG
@@ -202,7 +204,7 @@ namespace RogerHubEngine.Engine.RogerCore
         /// Write array to input neurons
         /// </summary>
         /// <param name="data">Data.</param>
-        public void WriteToNN(int[] data)
+        public void WriteToNN(double[] data)
         {
             ObjectDisposedException.ThrowIf(_disposed, this);
 
@@ -218,7 +220,7 @@ namespace RogerHubEngine.Engine.RogerCore
         /// </summary>
         /// <param name="NN">Neural network</param>
         /// <param name="input">User input</param>
-        public static void ForwardPropagation(NeuralNetwork NN, int[] input)
+        public static void ForwardPropagation(NeuralNetwork NN, double[] input)
         {
             if (!NN.Initialized) return;
 
@@ -238,7 +240,7 @@ namespace RogerHubEngine.Engine.RogerCore
         /// <param name="NN">Neural network</param>
         /// <param name="input">User input</param>
         /// <param name="dropOutMatrix">DropOut Matrix</param>
-        public static void ForwardPropagation(NeuralNetwork NN, int[] input, float[,] dropOutMatrix)
+        public static void ForwardPropagation(NeuralNetwork NN, double[] input, float[,] dropOutMatrix)
         {
             if (!NN.Initialized) return;
 

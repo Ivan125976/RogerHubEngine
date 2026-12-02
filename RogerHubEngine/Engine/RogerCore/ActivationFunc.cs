@@ -1,4 +1,12 @@
-﻿namespace RogerHubEngine.Engine.RogerCore
+﻿/* 
+    RogerHubEgnine
+    *****************
+    *Emotion Corp ;)*
+    *****************
+    Copyright 2025-2026 Emotion Corp.
+*/
+
+namespace RogerHubEngine.Engine.RogerCore
 {
     /// <summary>
     /// Provides activation functions and their derivatives used by neural networks.

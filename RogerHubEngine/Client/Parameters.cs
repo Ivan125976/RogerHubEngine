@@ -63,7 +63,7 @@ namespace RogerHubEngine.Client
         /// <summary>
         /// Type of activation function
         /// </summary>
-        public ActivationType type = ActivationType.Tanh;
+        public ActivationType activationType = ActivationType.Tanh;
 
         /// <summary>
         /// Cache Management in RMS Optimization
