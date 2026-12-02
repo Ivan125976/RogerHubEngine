@@ -16,7 +16,7 @@ namespace RogerHubEngine.Client
         /// <summary>
         /// Version of RogerHubEngine
         /// </summary>
-        public static readonly Version engineVersion = new(2, 3, 0);
+        public static readonly Version engineVersion = new(2, 5, 0);
 
         /// <summary>
         /// Version of Robot Realtime Neural Network system Compilator
