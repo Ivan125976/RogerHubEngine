@@ -1,4 +1,12 @@
-﻿namespace RogerHubEngine.Desktop.Clock
+﻿/*
+    RogerHubEngine
+    *****************
+    *Emotion Corp ;)
+    *****************
+    Copyright 2025-2026 Emotion Corp.
+*/
+
+namespace RogerHubEngine.Desktop.Clock
 {
     /// <summary>
     /// Provides an interface for measuring elapsed time.

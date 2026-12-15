@@ -1,4 +1,12 @@
-﻿using System.Reflection;
+﻿/*
+    RogerHubEngine
+    *****************
+    *Emotion Corp ;)
+    *****************
+    Copyright 2025-2026 Emotion Corp.
+*/
+
+using System.Reflection;
 
 namespace RogerHubEngine.Desktop.Resources
 {

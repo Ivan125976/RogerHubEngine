@@ -1,5 +1,5 @@
 ﻿/* 
-    RogerHubEgnine
+    RogerHubEngine
     *****************
     *Emotion Corp ;)*
     *****************
@@ -32,7 +32,7 @@ namespace RogerHubEngine.Client.Interfaces
                 Console.Clear();
                 Send("Enter \"save\" to fix the state of the neural network in the file, for load at this point later. Or \"exit\" to exit to the main menu", MessageType.note);
                 Console.WriteLine($"Roger have {_neuralNetwork?.inputNeurons?.Length} input neurons, and {_neuralNetwork?.outputNeurons?.Length} output neurons. " +
-                    $"Write input format: <datain1>,<datain2>,<datain3>...");
+                    $"Write input format: <dataIn1>,<dataIn2>,<dataIn3>...");
                 DrawLine(ConsoleColor.DarkGreen, "Welcome to Yocto Roger v2.2! Manual interface", DateTime.Now.Date.ToString("dd/MM/yyyy"));
                 Console.Write("\nInput>>>");
                 string? userInputString = Console.ReadLine();
@@ -70,7 +70,7 @@ namespace RogerHubEngine.Client.Interfaces
                             for (int i = 0; i < userInput.Length; i++)
                                 userInput[i] = Convert.ToInt32(userInputChecked[i], CultureInfo.InvariantCulture);
 
-                            NeuralNetwork.ForwardPropagation(_neuralNetwork, userInput);
+                            _neuralNetwork.ForwardPropagation(userInput);
 
                             Console.Write("Output>>>");
                             for (int i = 0; i < _neuralNetwork?.outputNeurons?.Length; i++)

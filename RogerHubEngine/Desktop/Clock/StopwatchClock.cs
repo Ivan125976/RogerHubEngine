@@ -1,3 +1,11 @@
+/*
+    RogerHubEngine
+    *****************
+    *Emotion Corp ;)
+    *****************
+    Copyright 2025-2026 Emotion Corp.
+*/
+
 using System.Diagnostics;
 
 namespace RogerHubEngine.Desktop.Clock

@@ -164,7 +164,7 @@ namespace RogerHubEngine.Client.Interfaces
                         Send("This optimization speeds up training, but consumes twice as much memory allocated to the neural network during training", MessageType.warning);
                         Send("It is not recommended to enable this for networks with fewer than 6 layers.", MessageType.warning);
 
-                        Send("This function isn't available in this build", MessageType.error);
+                        Send("This function isn't available in this build", MessageType.error); //
                         return; //TODO сделать алгоритм RMS
                         Console.Write("BOOL> Enter the switch value (True/False)... ");
                         if (bool.TryParse(Console.ReadLine(), out bool RMS))

@@ -1,5 +1,5 @@
 ﻿/* 
-    RogerHubEgnine
+    RogerHubEngine
     *****************
     *Emotion Corp ;)*
     *****************
@@ -18,9 +18,13 @@ namespace RogerHubEngine.Engine.RogerCore
     /// Main Neural Network class
     /// </summary>
 
-    public sealed class NeuralNetwork(Parameters param) : IDisposable
+    public sealed class NeuralNetwork(Parameters param) : IDisposable, ICloneable
     {
-        private readonly Parameters _param = param;
+        /// <summary>
+        /// Neural Network Parameters
+        /// </summary>
+        public Parameters param = param;
+
         /// <summary>
         /// Flag indicating whether Roger has been created
         /// </summary>
@@ -64,27 +68,43 @@ namespace RogerHubEngine.Engine.RogerCore
         /// <summary>
         /// Array of middle biases
         /// </summary>
-        public double[,]? Mbias;
+        public double[,]? MiddleBias;
 
         /// <summary>
         /// Array of output biases
         /// </summary>
-        public double[]? Obias;
+        public double[]? OutputBias;
 
-        public Parameters param;
+        private float[,] dropOutMask = new float[param.layers - 2, param.middleNeuronsCount];
+        public float[,] DropOutMask
+        {
+            get
+            {
+                return dropOutMask;
+            }
+        }
 
         /// <summary>
-        /// Generates a DropOut subsystem table
+        /// Generate new DropOut mask
+        /// </summary>
+        public void GenerateDropOut()
+        {
+            dropOutMask = RefreshDropOut();
+        }
+
+        /// <summary>
+        /// Generates a DropOut table
         /// </summary>
         /// <returns></returns>
-        public float[,] GenerateDropOut()
+        private float[,] RefreshDropOut()
         {
             ObjectDisposedException.ThrowIf(_disposed, this);
 
-            float[,] masks = new float[_param.layers - 2, _param.middleNeuronsCount];
-            float keepProb = 1.00f - _param.DropOutPercent * 0.01f;
+            float[,] masks = new float[dropOutMask.GetLength(0), dropOutMask.GetLength(1)];
 
-            if (_param.DropOutPercent == 0)
+            float keepProb = 1.00f - param.DropOutPercent * 0.01f;
+
+            if (param.DropOutPercent == 0)
             {
                 for (int i = 0; i < masks.GetLength(0); i++)
                     for (int j = 0; j < masks.GetLength(1); j++)
@@ -97,17 +117,10 @@ namespace RogerHubEngine.Engine.RogerCore
                 {
                     for (int j = 0; j < masks.GetLength(1); j++)
                     {
-                        if (rand.NextDouble() < _param.DropOutPercent / 100.0)
+                        if (rand.NextDouble() < param.DropOutPercent / 100.0)
                             masks[i, j] = 0;
                         else
-                            try
-                            {
-                                masks[i, j] = 1.0f / keepProb;
-                            }
-                            catch
-                            {
-                                InternalError("Division by zero. The dropout rate cannot be 100.");
-                            }
+                            masks[i, j] = 1.0f / keepProb;
                     }
                 }
             }
@@ -117,87 +130,58 @@ namespace RogerHubEngine.Engine.RogerCore
         /// <summary>
         /// Sum weights (I->M)
         /// </summary>
-        /// <param name="oldweights">Input weights</param>
+        /// <param name="oldWeights">Input weights</param>
         /// <param name="oldNeurons">Input neurons</param>
         /// <param name="newNeurons">Middle neurons</param>
         /// <param name="biases">Middle biases</param>
-        public static void SumWeights(double[,] oldweights, double[] oldNeurons, double[,] newNeurons, double[,] biases)
+        public static void SumWeights(double[,] oldWeights, double[] oldNeurons, double[,] newNeurons, double[,] biases)
         {
-
-#if DEBUG
-            Console.Write("Sum of weights ([]->[,]) - ");
-#endif
             for (int i = 0; i < newNeurons.GetLength(1); i++)
             {
                 double temp = 0;
                 for (int j = 0; j < oldNeurons.Length; j++)
-                    temp += oldweights[j, i] * oldNeurons[j];
+                    temp += oldWeights[j, i] * oldNeurons[j];
                 temp += biases[0, i];
                 newNeurons[0, i] = Tanh(temp);
-#if DEBUG
-                Console.Write(newNeurons[0, i] + " ");
-#endif
             }
-#if DEBUG
-            Console.WriteLine();
-#endif
         }
 
         /// <summary>
         /// Sum weights (M->M)
         /// </summary>
-        /// <param name="oldweights">Middle weights</param>
+        /// <param name="oldWeights">Middle weights</param>
         /// <param name="neurons">Middle neurons</param>
         /// <param name="biases">Middle biases</param>
         /// <param name="layer">Layer</param>
-        public static void SumWeights(double[,] oldweights, double[,] neurons, double[,] biases, int layer) //нахождение новых нейронов (middle -> middle)
+        public static void SumWeights(double[,] oldWeights, double[,] neurons, double[,] biases, int layer) //нахождение новых нейронов (middle -> middle)
         {
-
-#if DEBUG
-            Console.Write("Sum of weights ([,]->[,]) - ");
-#endif
             for (int i = 0; i < neurons.GetLength(1); i++)
             {
                 double temp = 0;
                 for (int j = 0; j < neurons.GetLength(1); j++)
-                    temp += oldweights[j, i] * neurons[layer, j];
+                    temp += oldWeights[j, i] * neurons[layer, j];
                 temp += biases[layer + 1, i];
                 neurons[layer + 1, i] = Tanh(temp);
-#if DEBUG
-                Console.Write(neurons[layer + 1, i] + " ");
-#endif
             }
-#if DEBUG
-            Console.WriteLine();
-#endif
         }
 
         /// <summary>
         /// Sum weights (M->O)
         /// </summary>
-        /// <param name="oldweights">Middle weights</param>
+        /// <param name="oldWeights">Middle weights</param>
         /// <param name="oldNeurons">Middle neurons</param>
         /// <param name="newNeurons">Output neurons</param>
         /// <param name="biases">Output biases</param>
-        public static void SumWeights(double[,] oldweights, double[,] oldNeurons, double[] newNeurons, double[] biases) //нахождение новых нейронов (middle -> output)
+        public static void SumWeights(double[,] oldWeights, double[,] oldNeurons, double[] newNeurons, double[] biases) //нахождение новых нейронов (middle -> output)
         {
-#if DEBUG
-            Console.Write("Sum of weights ([,]->[]) - ");
-#endif
             for (int i = 0; i < newNeurons.GetLength(0); i++)
             {
                 double temp = 0;
                 for (int j = 0; j < oldNeurons.GetLength(1); j++)
-                    temp += oldweights[j, i] * oldNeurons[oldNeurons.GetLength(0) - 1, j];
+                    temp += oldWeights[j, i] * oldNeurons[oldNeurons.GetLength(0) - 1, j];
                 temp += biases[i];
                 newNeurons[i] = Tanh(temp);
-#if DEBUG
-                Console.Write(newNeurons[i] + " ");
-#endif
             }
-#if DEBUG
-            Console.WriteLine();
-#endif
         }
 
         /// <summary>
@@ -216,55 +200,53 @@ namespace RogerHubEngine.Engine.RogerCore
         }
 
         /// <summary>
-        /// Forward propogation algorithm
+        /// Forward propagation algorithm
         /// </summary>
-        /// <param name="NN">Neural network</param>
         /// <param name="input">User input</param>
-        public static void ForwardPropagation(NeuralNetwork NN, double[] input)
+        public void ForwardPropagation(double[] input)
         {
-            if (!NN.Initialized) return;
+            if (!Initialized) return;
 
-            NN.WriteToNN(input);
+            WriteToNN(input);
 
-            SumWeights(NN.inputWeights, NN.inputNeurons, NN.middleNeurons, NN.Mbias);
+            SumWeights(inputWeights, inputNeurons, middleNeurons, MiddleBias);
 
-            for (int l = 0; l < NN.middleWeights.Length - 1; l++)
-                SumWeights(NN.middleWeights[l], NN.middleNeurons, NN.Mbias, l);
+            for (int l = 0; l < middleWeights.Length; l++)
+                SumWeights(middleWeights[l], middleNeurons, MiddleBias, l);
 
-            SumWeights(NN.outputWeights, NN.middleNeurons, NN.outputNeurons, NN.Obias);
+            SumWeights(outputWeights, middleNeurons, outputNeurons, OutputBias);
         }
 
         /// <summary>
         /// Forward propagation algorithm with dropout
         /// </summary>
-        /// <param name="NN">Neural network</param>
         /// <param name="input">User input</param>
         /// <param name="dropOutMatrix">DropOut Matrix</param>
-        public static void ForwardPropagation(NeuralNetwork NN, double[] input, float[,] dropOutMatrix)
+        public void ForwardPropagation(double[] input, float[,] dropOutMatrix)
         {
-            if (!NN.Initialized) return;
+            if (!Initialized) return;
 
-            NN.WriteToNN(input);
+            WriteToNN(input);
 
-            SumWeights(NN.inputWeights, NN.inputNeurons, NN.middleNeurons, NN.Mbias);
-            for (int i = 0; i < NN.middleNeurons.GetLength(1); i++)
-                NN.middleNeurons[0, i] *= dropOutMatrix[0, i];
+            SumWeights(inputWeights, inputNeurons, middleNeurons, MiddleBias);
+            for (int i = 0; i < middleNeurons.GetLength(1); i++)
+                middleNeurons[0, i] *= dropOutMatrix[0, i];
 
-            for (int l = 0; l < NN.middleWeights.Length - 1; l++)
+            for (int l = 0; l < middleWeights.Length; l++)
             {
-                SumWeights(NN.middleWeights[l], NN.middleNeurons, NN.Mbias, l);
-                for (int j = 0; j < NN.middleNeurons.GetLength(1); j++)
-                    NN.middleNeurons[l + 1, j] *= dropOutMatrix[l + 1, j];
+                SumWeights(middleWeights[l], middleNeurons, MiddleBias, l);
+                for (int j = 0; j < middleNeurons.GetLength(1); j++)
+                    middleNeurons[l + 1, j] *= dropOutMatrix[l + 1, j];
             }
 
-            SumWeights(NN.outputWeights, NN.middleNeurons, NN.outputNeurons, NN.Obias);
+            SumWeights(outputWeights, middleNeurons, outputNeurons, OutputBias);
         }
 
         /// <summary>
         /// Checks whether the neural network's core variables have been created.
         /// </summary>
         /// <returns>If neural network isn't null, returns true</returns>
-        [MemberNotNullWhen(true, nameof(Mbias), nameof(Obias),
+        [MemberNotNullWhen(true, nameof(MiddleBias), nameof(OutputBias),
                               nameof(inputWeights), nameof(outputWeights),
                               nameof(middleWeights), nameof(inputNeurons),
                               nameof(outputNeurons), nameof(middleNeurons))]
@@ -272,8 +254,8 @@ namespace RogerHubEngine.Engine.RogerCore
         {
             get
             {
-                return Mbias != null
-                    && Obias != null
+                return MiddleBias != null
+                    && OutputBias != null
                     && inputWeights != null
                     && outputWeights != null
                     && middleWeights != null
@@ -307,8 +289,8 @@ namespace RogerHubEngine.Engine.RogerCore
 
             _disposed = true;
 
-            Mbias = null;
-            Obias = null;
+            MiddleBias = null;
+            OutputBias = null;
             inputWeights = null;
             outputWeights = null;
             middleWeights = null;
@@ -316,6 +298,51 @@ namespace RogerHubEngine.Engine.RogerCore
             outputNeurons = null;
             middleNeurons = null;
             educationArray = null;
+        }
+        #endregion
+        #region CloneableSupport
+        /// <summary>
+        /// Creates an exact clone of the weights of this neural network
+        /// </summary>
+        /// <returns>Deep copy</returns>
+        public object Clone()
+        {
+            if (!Initialized) throw new NullReferenceException();
+
+            NeuralNetwork clone = new(param)
+            {
+                inputWeights = new double[inputNeurons.Length, middleNeurons.GetLength(0)],
+                middleWeights = new double[param.layers - 3][,],
+                outputWeights = new double[middleNeurons.GetLength(0), outputNeurons.Length],
+                MiddleBias = new double[middleNeurons.GetLength(0), middleNeurons.GetLength(1)],
+                OutputBias = new double[outputNeurons.Length]
+            };
+
+            Initialization.CreateMiddleWeights(middleWeights, middleNeurons.GetLength(0));
+
+            clone.param = param;
+
+            for (int inputNeuron = 0; inputNeuron < inputNeurons.Length; inputNeuron++)
+                for (int middleNeuron = 0; middleNeuron < middleNeurons.GetLength(0); middleNeuron++)
+                    clone.inputWeights[inputNeuron, middleNeuron] = inputWeights[inputNeuron, middleNeuron];
+
+            for (int layer = 0; layer < param.layers - 3; layer++)
+                for (int middleNeuron = 0; middleNeuron < middleNeurons.GetLength(0); middleNeuron++)
+                    for (int middleNeuron2 = 0; middleNeuron2 < middleNeurons.GetLength(1); middleNeuron2++)
+                        clone.middleWeights[layer][middleNeuron, middleNeuron2] = middleWeights[layer][middleNeuron, middleNeuron2];
+
+            for (int middleNeuron = 0; middleNeuron < middleNeurons.GetLength(0); middleNeuron++)
+                for (int outputNeuron = 0; outputNeuron < outputNeurons.Length; outputNeuron++)
+                    clone.outputWeights[middleNeuron, outputNeuron] = outputWeights[middleNeuron, outputNeuron];
+
+            for (int middleNeuron = 0; middleNeuron < middleNeurons.GetLength(0); middleNeuron++)
+                for (int middleNeuron2 = 0; middleNeuron2 < middleNeurons.GetLength(1); middleNeuron2++)
+                    clone.MiddleBias[middleNeuron, middleNeuron2] = MiddleBias[middleNeuron, middleNeuron2];
+
+            for (int outputNeuron = 0; outputNeuron < outputNeurons.Length; outputNeuron++)
+                clone.OutputBias[outputNeuron] = OutputBias[outputNeuron];
+
+            return clone;
         }
         #endregion
     }

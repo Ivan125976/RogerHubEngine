@@ -1,5 +1,5 @@
 ﻿/* 
-    RogerHubEgnine
+    RogerHubEngine
     *****************
     *Emotion Corp ;)*
     *****************
@@ -142,8 +142,8 @@ namespace RogerHubEngine.Engine.RogerCore
             // If null - values by default
             //paramClassLink.layers = roger?.Layers ?? 3;
 
-            mainClassLink.Mbias = roger?.Mbias;
-            mainClassLink.Obias = roger?.Obias;
+            mainClassLink.MiddleBias = roger?.MiddleBias;
+            mainClassLink.OutputBias = roger?.OutputBias;
 
         }
         /// <summary>
@@ -190,8 +190,8 @@ namespace RogerHubEngine.Engine.RogerCore
                 // And here too
                 //layers = ltp.layers,
 
-                Obias = ltmc?.Obias ?? null,
-                Mbias = ltmc?.Mbias ?? null
+                OutputBias = ltmc?.OutputBias ?? null,
+                MiddleBias = ltmc?.MiddleBias ?? null
             };
 
             return nN;
