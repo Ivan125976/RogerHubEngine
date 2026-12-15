@@ -19,7 +19,7 @@ namespace RogerHubEngine.Engine.RogerCore
     /// Main Neural Network class
     /// </summary>
     [MemoryPackable]
-    public sealed class NeuralNetwork(Parameters param) : IDisposable, ICloneable
+    public sealed partial class NeuralNetwork(Parameters param) : IDisposable, ICloneable
     {
         /// <summary>
         /// Neural Network Parameters
