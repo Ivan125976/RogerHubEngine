@@ -6,6 +6,7 @@
     Copyright 2025-2026 Emotion Corp.
 */
 
+using MemoryPack;
 using RogerHubEngine.Client;
 using RogerHubEngine.Engine.UI;
 using System.Diagnostics.CodeAnalysis;
@@ -17,7 +18,7 @@ namespace RogerHubEngine.Engine.RogerCore
     /// <summary>
     /// Main Neural Network class
     /// </summary>
-
+    [MemoryPackable]
     public sealed class NeuralNetwork(Parameters param) : IDisposable, ICloneable
     {
         /// <summary>

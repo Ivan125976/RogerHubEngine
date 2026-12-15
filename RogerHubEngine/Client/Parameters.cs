@@ -7,13 +7,15 @@
 */
 
 using RogerHubEngine.Engine.RogerCore;
+using MemoryPack;
 
 namespace RogerHubEngine.Client
 {
     /// <summary>
     /// contains all RogerHubEngine parameters
     /// </summary>
-    public class Parameters
+    [MemoryPackable]
+    public partial class Parameters
     {
         /// <summary>
         /// Number of passes during training on training data
