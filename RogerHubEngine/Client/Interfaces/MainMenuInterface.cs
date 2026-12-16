@@ -39,7 +39,7 @@ namespace RogerHubEngine.Client.Interfaces
                 if (specialName != Roadmap.R)
                     Send("This build may contain errors, as it is not a release!");
 
-#if DEBUG
+#if !RELEASE
                 Send("This is a DEBUG build. Good luck with the code, developer ;)");
 #endif
 
