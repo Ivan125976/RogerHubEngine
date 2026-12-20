@@ -19,48 +19,68 @@ namespace RogerHubEngine.Engine.UI
         /// <returns>true is yes, false is no</returns>
         public static bool StandartYESNOWindow(string text)
         {
+
+            int consoleX = Console.WindowWidth;
+            int consoleY = Console.WindowHeight;
+            Console.SetCursorPosition(0, 0);
+
+            int spacesBefore = (consoleX - 48) / 2;
+            int windowSize = 48;
             StringBuilder header = new StringBuilder();
-            header.Append("|------------------------------|\n");
+
+            for (int i = 0; i < consoleY / 3; i++)
+            {
+                header.Append('\n');
+            }
+            header.Append(' ', spacesBefore); header.Append('|'); header.Append('-', windowSize); header.Append(" |\n");
 
             int textLength = text.Length;
-            int columnsNeeded = Math.Max(1, (textLength + 27) / 28);
+            int columnsNeeded = Math.Max(1, (textLength + windowSize - 1) / windowSize);
 
+            //int emptySpaces = 
             for (int i = 0; i < columnsNeeded; i++)
             {
+                header.Append(' ', spacesBefore);
                 header.Append("| ");
-                int start = i * 28;
-                int end = Math.Min(start + 28, textLength);
+                int start = i * windowSize;
+                int end = Math.Min(start + windowSize, textLength);
 
                 for (int c = start; c < end; c++)
                 {
                     header.Append(text[c]);
                 }
 
-                int spacesNeeded = 28 - (end - start);
+                int spacesNeeded = windowSize - (end - start);
                 header.Append(' ', spacesNeeded);
-                header.Append(" |\n");
+                header.Append("|\n");
             }
 
-            header.Append("|                              |\n");
-            header.Append("|                              |\n");
+            //header.Append("|                              |\n");
+            header.Append(' ', spacesBefore); header.Append("|"); header.Append(' ', windowSize); header.Append(" |\n");
+            header.Append(' ', spacesBefore); header.Append("|"); header.Append(' ', windowSize); header.Append(" |\n");
 
-            string topPart = header.ToString();
+            //string topPart = header.ToString();
 
-            string screenYes = topPart +
-                "|   ----------    ----------   |\n" +
-                "|   | [YES]  |    |   no   |   |\n" +
-                "|   ----------    ----------   |\n" +
-                "|                              |\n" +
-                "|            ◄  |  ►           |\n" +
-                "|------------------------------|";
+            var topPart = header;
 
-            string screenNo = topPart +
-                "|   ----------    ----------   |\n" +
-                "|   |  yes   |    |  [NO]  |   |\n" +
-                "|   ----------    ----------   |\n" +
-                "|                              |\n" +
-                "|            ◄  |  ►           |\n" +
-                "|------------------------------|";
+            StringBuilder screenYes = new StringBuilder(topPart.ToString());
+            StringBuilder screenNo = new StringBuilder(topPart.ToString());
+
+            /**********/
+            screenYes.Append(' ', spacesBefore); screenYes.Append("|  "); screenYes.Append('-', ((windowSize / 2) - 3)); screenYes.Append(' ', 3); screenYes.Append('-', (windowSize / 2) - 3); screenYes.Append(' ', (windowSize / 4) - 12); screenYes.Append("  |\n");
+            screenYes.Append(' ', spacesBefore); screenYes.Append("| "); screenYes.Append(' ', ((windowSize / 2) - 7) / 4); screenYes.Append("| [YES] |"); screenYes.Append(' ', ((windowSize / 2) - 7)); screenYes.Append("|  no  |"); screenYes.Append(' ', (((windowSize / 2) - 6) / 2)); screenYes.Append(" |\n");
+            screenYes.Append(' ', spacesBefore); screenYes.Append("|  "); screenYes.Append('-', ((windowSize / 2) - 3)); screenYes.Append(' ', 3); screenYes.Append('-', (windowSize / 2) - 3); screenYes.Append(' ', (windowSize / 4) - 12); screenYes.Append("  |\n");
+            screenYes.Append(' ', spacesBefore); screenYes.Append('|'); screenYes.Append(' ', windowSize); screenYes.Append(" |\n");
+            screenYes.Append(' ', spacesBefore); screenYes.Append("| "); screenYes.Append(' ', (windowSize / 2) - 3); screenYes.Append("◄  |  ►"); /*screenYes.Append(' ', 7); screenYes.Append('|');*/ screenYes.Append(' ', (windowSize / 2) - 5); screenYes.Append(" |\n");
+            screenYes.Append(' ', spacesBefore); screenYes.Append('|'); screenYes.Append('-', windowSize); screenYes.Append(" |\n");
+            /**********/
+            screenNo.Append(' ', spacesBefore); screenNo.Append("|  "); screenNo.Append('-', ((windowSize / 2) - 3)); screenNo.Append(' ', 3); screenNo.Append('-', (windowSize / 2) - 3); screenNo.Append(' ', (windowSize / 4) - 12); screenNo.Append("  |\n");
+            screenNo.Append(' ', spacesBefore); screenNo.Append("| "); screenNo.Append(' ', ((windowSize / 2) - 6) / 4); screenNo.Append("|  yes  |"); screenNo.Append(' ', ((windowSize / 2) - 7)); screenNo.Append("| [NO] |"); screenNo.Append(' ', (((windowSize / 2) - 6) / 2)); screenNo.Append(" |\n");
+            screenNo.Append(' ', spacesBefore); screenNo.Append("|  "); screenNo.Append('-', ((windowSize / 2) - 3)); screenNo.Append(' ', 3); screenNo.Append('-', (windowSize / 2) - 3); screenNo.Append(' ', (windowSize / 4) - 12); screenNo.Append("  |\n");
+            screenNo.Append(' ', spacesBefore); screenNo.Append('|'); screenNo.Append(' ', windowSize); screenNo.Append(" |\n");
+            screenNo.Append(' ', spacesBefore); screenNo.Append("| "); screenNo.Append(' ', (windowSize / 2) - 3); screenNo.Append("◄  |  ►"); /*screenNo.Append(' ', 7); screenNo.Append('|');*/ screenNo.Append(' ', (windowSize / 2) - 5); screenNo.Append(" |\n");
+            screenNo.Append(' ', spacesBefore); screenNo.Append('|'); screenNo.Append('-', windowSize); screenNo.Append(" |\n");
+            /**********/
 
             bool yesSelected = true;
 
@@ -73,14 +93,17 @@ namespace RogerHubEngine.Engine.UI
 
                 if (key == ConsoleKey.LeftArrow)
                 {
+                    Console.Clear();
                     yesSelected = true;
                 }
                 else if (key == ConsoleKey.RightArrow)
                 {
+                    Console.Clear();
                     yesSelected = false;
                 }
                 else if (key == ConsoleKey.Enter)
                 {
+                    Console.Clear();
                     return yesSelected;
                 }
             }
