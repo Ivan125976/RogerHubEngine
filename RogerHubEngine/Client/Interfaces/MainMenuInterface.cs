@@ -80,9 +80,9 @@ namespace RogerHubEngine.Client.Interfaces
 
                         case 5:
                             Console.Write(Resource.GetTextResource("RogerLogo1.txt") + '\n');
-                            Console.WriteLine($" GitHub: https://github.com/Ivan125976/RogerHubEngine\n" +
+                            Console.WriteLine($" GitHub: https://github.com/Axolotl512/RogerHubEngine\n" +
                                 $"\n Main Developers <3: \n" +
-                                $" Axolotl512 - AI, RRNNs and Client (https://github.com/Ivan125976) \n" +
+                                $" Axolotl512 - AI, RRNNs and Client (https://github.com/Axolotl512) \n" +
                                 $" d3ath-script - IO, UI and compiling (https://github.com/d3ath-script) \n" +
                                 $"\n RogerHubEngine v{engineVersion.Major}.{engineVersion.Minor}.{engineVersion.Build}\n" +
                                     $" RRNNs v{RRNNSCompilatorVersion.Major}.{RRNNSCompilatorVersion.Minor}.{RRNNSCompilatorVersion.Build} \n" +
