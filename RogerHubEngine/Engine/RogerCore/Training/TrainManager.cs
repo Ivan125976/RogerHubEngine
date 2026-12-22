@@ -27,9 +27,9 @@ namespace RogerHubEngine.Engine.RogerCore.Training
             //Initialization
             method.Initialization();
 
-            double[] input = new double[NN.inputNeurons.Length];
-            double[] output = new double[NN.outputNeurons.Length];
-            double[] target = new double[NN.outputNeurons.Length];
+            float[] input = new float[NN.inputNeurons.Length];
+            float[] output = new float[NN.outputNeurons.Length];
+            float[] target = new float[NN.outputNeurons.Length];
 
             for (int i = 0; i < NN.param.passes; i++)
             {

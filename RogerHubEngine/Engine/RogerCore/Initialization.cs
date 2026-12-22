@@ -32,10 +32,10 @@ Copyright 2025-2026 Emotion Corp.
         /// </summary>
         /// <param name="weights">Array of middle weights</param>
         /// <param name="size">Size of array</param>
-        public static void CreateMiddleWeights(double[][,] weights, int size)
+        public static void CreateMiddleWeights(float[][,] weights, int size)
         {
             for (int i = 0; i < weights.Length; i++)
-                weights[i] = new double[size, size];
+                weights[i] = new float[size, size];
         }
 
         /// <summary>
@@ -43,29 +43,13 @@ Copyright 2025-2026 Emotion Corp.
         /// </summary>
         /// <param name="weights">Array of weights</param>
 
-        public static void Init(double[,] weights)
+        public static void Init(float[,] weights)
         {
-            double limit = (double)Math.Sqrt(6 / (weights.GetLength(0) * 1.0 + weights.GetLength(1) * 1.0));
-#if DEBUG
-            Console.Write($"weights[,] = \n");
-            Send($"Xaiver Uniform Initialization; limit = {limit}", MessageType.note);
-#endif
+            float limit = (float)Math.Sqrt(6 / (weights.GetLength(0) * 1.0 + weights.GetLength(1) * 1.0));
+
             for (int i = 0; i < weights.GetLength(0); i++)
-            {
                 for (int j = 0; j < weights.GetLength(1); j++)
-                {
-                    weights[i, j] = RogerMath.rand.NextDouble() * limit * 2 - limit;
-#if DEBUG
-                    Console.Write($"{weights[i, j]} ");
-#endif
-                }
-#if DEBUG
-                Console.WriteLine();
-#endif
-            }
-#if DEBUG
-            Send("The weights have been successfully adjusted!");
-#endif
+                    weights[i, j] = RogerMath.rand.NextSingle() * limit * 2 - limit;
         }
 
         /// <summary>
@@ -73,37 +57,18 @@ Copyright 2025-2026 Emotion Corp.
         /// </summary>
         /// <param name="weights">Array of weights</param>
 
-        public static void Init(double[][,] weights)
+        public static void Init(float[][,] weights)
         {
             if (weights.Length > 0)
             {
                 for (int i = 0; i < weights.Length; i++)
                 {
-                    double limit = (double)Math.Sqrt(6 / (weights[i].GetLength(0) * 1.0 + weights[i].GetLength(1) * 1.0));
-#if DEBUG
-                    Console.Write($"weights[][,] = \n");
-                    Send($"Xaiver Uniform Initialization; limit = {limit}", MessageType.note);
-#endif
+                    float limit = (float)Math.Sqrt(6 / (weights[i].GetLength(0) * 1.0 + weights[i].GetLength(1) * 1.0));
+
                     for (int j = 0; j < weights[i].GetLength(0); j++)
-                    {
                         for (int k = 0; k < weights[i].GetLength(1); k++)
-                        {
-                            weights[i][j, k] = RogerMath.rand.NextDouble() * limit * 2 - limit;
-#if DEBUG
-                            Console.Write($"{weights[i][j, k]} ");
-#endif
-                        }
-#if DEBUG
-                        Console.WriteLine();
-#endif
-                    }
-#if DEBUG
-                    Console.WriteLine(new string('=', Console.WindowWidth));
-#endif
+                            weights[i][j, k] = RogerMath.rand.NextSingle() * limit * 2 - limit;
                 }
-#if DEBUG
-                Send("The weights have been successfully adjusted!");
-#endif
             }
         }
     }

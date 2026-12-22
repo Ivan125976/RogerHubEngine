@@ -52,7 +52,7 @@ namespace RogerHubEngine.Engine.RogerCore.Training.MLP
         }
 
         /// <inheritdoc/>
-        public abstract void Step(double[] input, double[] output, double[] target);
+        public abstract void Step(float[] input, float[] output, float[] target);
 
         /// <inheritdoc/>
         public abstract void PreStep();

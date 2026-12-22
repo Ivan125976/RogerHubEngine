@@ -44,7 +44,7 @@ namespace RogerHubEngine.Client.Interfaces
                     Console.Write("Setting up education array and reading knowledge...");
 
                     string[] parsedString, splitingSecond, allLines;
-                    double[] output;
+                    float[] output;
                     int[] input;
                     int length;
 
@@ -55,9 +55,9 @@ namespace RogerHubEngine.Client.Interfaces
                         parsedString = allLines[0].Split(' ');
                         input = IO.StringToIntArray(IO.SplitString(parsedString[0], ';'));
                         splitingSecond = parsedString[1].Split(';');
-                        output = new double[splitingSecond.Length];
+                        output = new float[splitingSecond.Length];
                         for (int j = 0; j < splitingSecond.Length; j++)
-                            output[j] = Convert.ToDouble(splitingSecond[j], CultureInfo.InvariantCulture);
+                            output[j] = Convert.ToSingle(splitingSecond[j], CultureInfo.InvariantCulture);
                         length = input.Length + output.Length;
 
                         param.inputNeuronsCount = input.Length;
@@ -72,7 +72,7 @@ namespace RogerHubEngine.Client.Interfaces
                     Console.CursorVisible = false;
                     Send("Everything is ready to create Roger!");
 
-                    newNeuralNetwork.educationArray = new double[allLines!.Length, length];
+                    newNeuralNetwork.educationArray = new float[allLines!.Length, length];
 
                     for (int i = 0; i < allLines.Length; i++)
                     {
@@ -82,7 +82,7 @@ namespace RogerHubEngine.Client.Interfaces
                         for (int j = 0; j < input.Length; j++)
                             newNeuralNetwork.educationArray[i, j] = input[j];
                         for (int j = 0; j < splitingSecond.Length; j++)
-                            output![j] = Convert.ToDouble(splitingSecond[j], CultureInfo.InvariantCulture);
+                            output![j] = Convert.ToSingle(splitingSecond[j], CultureInfo.InvariantCulture);
                         for (int j = 0; j < splitingSecond.Length; j++)
                             newNeuralNetwork.educationArray[i, j + input.Length] = output![j];
                     }
@@ -95,15 +95,15 @@ namespace RogerHubEngine.Client.Interfaces
                     }
 
                     Send("done");
-                    Console.Write("Initializing memory for Roger...");
-                    newNeuralNetwork.inputNeurons = new double[param.inputNeuronsCount];
-                    newNeuralNetwork.middleNeurons = new double[param.layers - 2, param.middleNeuronsCount];
-                    newNeuralNetwork.outputNeurons = new double[param.outputNeuronsCount];
-                    newNeuralNetwork.inputWeights = new double[param.inputNeuronsCount, param.middleNeuronsCount];
-                    newNeuralNetwork.middleWeights = new double[param.layers - 3][,];
-                    newNeuralNetwork.outputWeights = new double[param.middleNeuronsCount, param.outputNeuronsCount];
-                    newNeuralNetwork.MiddleBias = new double[param.layers - 2, param.middleNeuronsCount];
-                    newNeuralNetwork.OutputBias = new double[param.outputNeuronsCount];
+                    Console.Write("Initializing memory for Roger..."); //TODO: переделать этот ужас
+                    newNeuralNetwork.inputNeurons = new float[param.inputNeuronsCount];
+                    newNeuralNetwork.middleNeurons = new float[param.layers - 2, param.middleNeuronsCount];
+                    newNeuralNetwork.outputNeurons = new float[param.outputNeuronsCount];
+                    newNeuralNetwork.inputWeights = new float[param.inputNeuronsCount, param.middleNeuronsCount];
+                    newNeuralNetwork.middleWeights = new float[param.layers - 3][,];
+                    newNeuralNetwork.outputWeights = new float[param.middleNeuronsCount, param.outputNeuronsCount];
+                    newNeuralNetwork.MiddleBias = new float[param.layers - 2, param.middleNeuronsCount];
+                    newNeuralNetwork.OutputBias = new float[param.outputNeuronsCount];
                     newNeuralNetwork.param = param;
                     Send("done");
                     Console.Write("Initialization weights...");

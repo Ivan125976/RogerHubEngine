@@ -66,7 +66,7 @@ namespace RogerHubEngine.Client.Interfaces
                         string[] userInputChecked = cleanedUserInputString.Split(',');
                         if (userInputChecked.Length == _neuralNetwork?.inputNeurons?.Length)
                         {
-                            double[] userInput = new double[_neuralNetwork.inputNeurons.Length];
+                            float[] userInput = new float[_neuralNetwork.inputNeurons.Length];
                             for (int i = 0; i < userInput.Length; i++)
                                 userInput[i] = Convert.ToInt32(userInputChecked[i], CultureInfo.InvariantCulture);
 

@@ -10,7 +10,7 @@ public interface ITrainingMethod
     /// <param name="input">Input data</param>
     /// <param name="output">Neural Network output</param>
     /// <param name="target">Expected response from the neural network</param>
-    void Step(double[] input, double[] output, double[] target);
+    void Step(float[] input, float[] output, float[] target);
 
     /// <summary>
     /// Code executed before a training step

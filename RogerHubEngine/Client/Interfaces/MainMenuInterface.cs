@@ -80,12 +80,15 @@ namespace RogerHubEngine.Client.Interfaces
 
                         case 5:
                             Console.Write(Resource.GetTextResource("RogerLogo1.txt") + '\n');
-                            Console.WriteLine($" GitHub: https://github.com/Ivan125976/RogerHubEngine\n\n Authors: \n" +
-                                $" Axolotl512 - AI, RRNNs and Client () \n" +
-                                $" d3ath-script - IO and compiling " +
-                                $"\n\n RogerHubEngine v{engineVersion.Major}.{engineVersion.Minor}.{engineVersion.Build}\n" +
+                            Console.WriteLine($" GitHub: https://github.com/Ivan125976/RogerHubEngine\n" +
+                                $"\n Main Developers <3: \n" +
+                                $" Axolotl512 - AI, RRNNs and Client (https://github.com/Ivan125976) \n" +
+                                $" d3ath-script - IO, UI and compiling (https://github.com/d3ath-script) \n" +
+                                $"\n RogerHubEngine v{engineVersion.Major}.{engineVersion.Minor}.{engineVersion.Build}\n" +
                                     $" RRNNs v{RRNNSCompilatorVersion.Major}.{RRNNSCompilatorVersion.Minor}.{RRNNSCompilatorVersion.Build} \n" +
-                                    $" OpenRB does not support your version of the engine ");
+                                    $" OpenRB does not support your version of the engine " +
+                                $"\n\n Thank you for using this engine!" +
+                                $"\n Emotion Corp. MIT License 2025-2026\n\n");
                             ConsoleManager.PressKeyWait();
                             break;
 

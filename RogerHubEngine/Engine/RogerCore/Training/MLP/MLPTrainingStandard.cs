@@ -34,18 +34,18 @@ namespace RogerHubEngine.Engine.RogerCore.Training.MLP
             NN.GenerateDropOut();
         }
 
-        public override void Step(double[] input, double[] output, double[] target)
+        public override void Step(float[] input, float[] output, float[] target)
         {
             if (!Initialized) return;
 
-            double[] errorOut = new double[outputNeuronsCount];
-            double[] deltaOut = new double[outputNeuronsCount];
+            float[] errorOut = new float[outputNeuronsCount];
+            float[] deltaOut = new float[outputNeuronsCount];
 
-            double[,] errorMid = new double[middleLayerCount, middleNeuronsCount];
-            double[,] deltaMid = new double[middleLayerCount, middleNeuronsCount];
+            float[,] errorMid = new float[middleLayerCount, middleNeuronsCount];
+            float[,] deltaMid = new float[middleLayerCount, middleNeuronsCount];
 
-            double[,] oldOutputWeights = new double[middleNeuronsCount, outputNeuronsCount];
-            double[][,] oldMiddleWeights = new double[NN.middleWeights.Length][,];
+            float[,] oldOutputWeights = new float[middleNeuronsCount, outputNeuronsCount];
+            float[][,] oldMiddleWeights = new float[NN.middleWeights.Length][,];
 
             RogerCore.Initialization.CreateMiddleWeights(oldMiddleWeights, middleNeuronsCount);
 

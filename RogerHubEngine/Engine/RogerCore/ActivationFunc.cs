@@ -22,7 +22,7 @@ namespace RogerHubEngine.Engine.RogerCore
         /// <exception cref="ArgumentException">
         /// Thrown when the specified activation type is unknown.
         /// </exception>
-        public static double ApplyFunction(double value, ActivationType type)
+        public static float ApplyFunction(float value, ActivationType type)
         {
             switch (type)
             {
@@ -31,9 +31,9 @@ namespace RogerHubEngine.Engine.RogerCore
                 case ActivationType.BinaryStep:
                     return value < 0 ? 0 : 1;
                 case ActivationType.SoftStep:
-                    return 1.0 / (1.0 + Math.Exp(-value));
+                    return 1.0f / (1.0f + (float)Math.Exp(-value));
                 case ActivationType.Tanh:
-                    return Math.Tanh(value);
+                    return (float)Math.Tanh(value);
                 default:
                     throw new ArgumentException($"Unknown activation type: {type}");
             }
@@ -49,21 +49,21 @@ namespace RogerHubEngine.Engine.RogerCore
         /// <exception cref="ArgumentException">
         /// Thrown when the specified activation type is unknown.
         /// </exception>
-        public static double Derivative(double input, ActivationType type)
+        public static float Derivative(float input, ActivationType type)
         {
-            double a;
+            float a;
             switch (type)
             {
                 case ActivationType.Identity:
-                    return 1.0;
+                    return 1.0f;
                 case ActivationType.BinaryStep:
                     return 0;
                 case ActivationType.SoftStep:
                     a = ApplyFunction(input, type);
-                    return a * (1.0 - a);
+                    return a * (1.0f - a);
                 case ActivationType.Tanh:
                     a = ApplyFunction(input, type);
-                    return 1.0 - a * a;
+                    return 1.0f - a * a;
                 default:
                     throw new ArgumentException($"Unknown activation type: {type}");
             }

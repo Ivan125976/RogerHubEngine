@@ -22,15 +22,6 @@ Internal AIMath lib
         public static readonly Random rand = new();
 
         /// <summary>
-        /// Tanh Activation
-        /// </summary>
-        /// <param name="value">Value</param>
-        public static double Tanh(double value)
-        {
-            return Math.Tanh(value);
-        }
-
-        /// <summary>
         /// Cleanses the number from all otherworldly symbols
         /// </summary>
         /// <param name="input">String with numbers</param>
