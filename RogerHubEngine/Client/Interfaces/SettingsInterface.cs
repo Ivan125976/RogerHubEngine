@@ -58,8 +58,14 @@ namespace RogerHubEngine.Client.Interfaces
 
                         if (Console.ReadLine() is string input && !string.IsNullOrEmpty(input) && (File.Exists(input) || File.Exists(input + ".params")))
                         {
-
-
+                            Send($"Found {Path.GetFullPath((File.Exists(input) ? input : input += ".params"))}, now loading...");
+                            param.roger2 = input;
+                            //var roger = IO.LoadRoger(param);
+                            //Console.WriteLine($"Data is {System.Text.Json.JsonSerializer.Serialize(roger, new System.Text.Json.JsonSerializerOptions { WriteIndented = true, IncludeFields = true })}");
+                            IO.LoadSettingsFile((IO.Roger)IO.LoadRoger(param), param);
+                            Send($"Settings was sucessfully loaded");
+                            Console.WriteLine($"Press any key to continue", ConsoleColor.Green);
+                            Console.ReadKey(true);
                         }
                         else
                             Send("Maybe file which you typed, doesn't exists or you typed not string, please recheck this 2 factors", MessageType.error);
