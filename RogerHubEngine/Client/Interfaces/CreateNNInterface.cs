@@ -7,6 +7,7 @@
 */
 
 using MemoryPack;
+using Newtonsoft.Json;
 using RogerHubEngine.Engine.RogerCore;
 using RogerHubEngine.Engine.RogerCore.Training;
 using RogerHubEngine.Engine.RogerCore.Training.MLP;
@@ -134,16 +135,10 @@ namespace RogerHubEngine.Client.Interfaces
                         Console.WriteLine("Loading your Roger... please wait :D");
                         try
                         {
-                            if (File.Exists(inputChecked))
-                            {
-                                IO.InitNeuralNetwork(IO.LoadNeuralNetworkStateFromBin(inputChecked), newNeuralNetwork, param);
+                                Send($"Data that contains {(File.Exists(inputChecked) ? inputChecked : inputChecked += ".roger2") } is:\n", MessageType.note);
+                                Send(JsonConvert.SerializeObject(IO.LoadNeuralNetworkStateFromBin(inputChecked), new JsonSerializerSettings { Formatting = Formatting.Indented }), MessageType.note);
+                                IO.InitNeuralNetwork(IO.LoadNeuralNetworkStateFromBin(inputChecked)!, newNeuralNetwork, param);
                                 newNeuralNetwork.rogerIsCreated = true;
-                            }
-                            else if (File.Exists(inputChecked + ".roger2"))
-                            {
-                                IO.InitNeuralNetwork(IO.LoadNeuralNetworkStateFromBin(inputChecked + ".roger2"), newNeuralNetwork, param);
-                                newNeuralNetwork.rogerIsCreated = true;
-                            }
                         }
                         catch (MemoryPackSerializationException e)
                         {

@@ -9,6 +9,7 @@
 using System.Globalization;
 using RogerHubEngine.RogerCore.Utils;
 using RogerHubEngine.Engine.UI;
+using Newtonsoft.Json;
 using RogerHubEngine.Engine.RogerCore;
 
 using static RogerHubEngine.Engine.UI.CUI;
@@ -34,6 +35,8 @@ namespace RogerHubEngine.Client.Interfaces
                 Console.WriteLine($"Roger have {_neuralNetwork?.inputNeurons?.Length} input neurons, and {_neuralNetwork?.outputNeurons?.Length} output neurons. " +
                     $"Write input format: <dataIn1>,<dataIn2>,<dataIn3>...");
                 DrawLine(ConsoleColor.DarkGreen, "Welcome to Yocto Roger v2.2! Manual interface", DateTime.Now.Date.ToString("dd/MM/yyyy"));
+                Send("Data that contains the neural network is:\n", MessageType.note);
+                Send(JsonConvert.SerializeObject(_neuralNetwork, new JsonSerializerSettings { Formatting = Formatting.Indented }), MessageType.note);
                 Console.Write("\nInput>>>");
                 string? userInputString = Console.ReadLine();
                 if (!string.IsNullOrEmpty(userInputString))
