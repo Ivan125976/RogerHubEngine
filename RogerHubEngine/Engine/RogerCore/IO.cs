@@ -230,7 +230,7 @@ namespace RogerHubEngine.Engine.RogerCore
                 param.learningRate = roger.AIparams.learningRate;
                 param.DropOutPercent = roger.AIparams.DropOutPercent;
                
-                param.knowledgeFile = roger.AIparams.knowledgeFile;
+                param.knowledgeFile = (File.Exists(roger.AIparams.knowledgeFile)) ? roger.AIparams.knowledgeFile : null;
 
                 param.middleNeuronsCount = roger.AIparams.middleNeuronsCount;
 
