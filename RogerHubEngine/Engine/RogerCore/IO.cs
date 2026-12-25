@@ -23,7 +23,8 @@ namespace RogerHubEngine.Engine.RogerCore
     {
         private static readonly JsonSerializerOptions options = new()
         {
-            WriteIndented = true
+            WriteIndented = true,
+            IncludeFields = true
         };
 
         /// <summary>
@@ -118,8 +119,15 @@ namespace RogerHubEngine.Engine.RogerCore
         /// <exception cref="JsonException">This exception is thrown when the text cannot be serialized into json format, meaning that the file being parsed contains strange text that is not actually suitable for serialization into json.</exception>
         private static Roger? LoadRogerFromJson(Parameters param)
         {
-            Roger? roger = JsonSerializer.Deserialize<Roger>(File.ReadAllText(param.roger2));
-            return roger ?? null;
+            Roger? parameters = JsonSerializer.Deserialize<Roger>(File.ReadAllText(param.roger2), options);
+
+            Roger roger = new()
+            {
+                Version = $"{engineVersion.Major}.{engineVersion.Minor}",
+                AIparams = parameters?.AIparams ?? throw new ArgumentNullException(nameof(parameters), "Failed to deserialize parameters from the JSON file.")
+            };
+
+            return roger;
         }
 
         /// <summary>
@@ -221,8 +229,8 @@ namespace RogerHubEngine.Engine.RogerCore
                 param.passes = roger.AIparams.passes;
                 param.learningRate = roger.AIparams.learningRate;
                 param.DropOutPercent = roger.AIparams.DropOutPercent;
-
-                param.knowledgeFile = roger.AIparams.knowledgeFile;
+               
+                param.knowledgeFile = (File.Exists(roger.AIparams.knowledgeFile)) ? roger.AIparams.knowledgeFile : null;
 
                 param.middleNeuronsCount = roger.AIparams.middleNeuronsCount;
 
